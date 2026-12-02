@@ -12,6 +12,10 @@ btn.addEventListener("click", async () => {
         output += `${item.naam} - ${item.type} <br>`;
       }
     })
+    if (output == "") {
+      document.getElementById('output').innerHTML = 'Geen resultaten';
+      return;
+    }
     document.getElementById('output').innerHTML = output;
   } catch (err) {
     document.getElementById('output').innerHTML = 'Ophalen mislukt: ' + err.message;
